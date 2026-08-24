@@ -105,6 +105,7 @@ class LlamaPromptEnhancer:
                         "Landscape",
                         "Product Photo",
                         "Concept Art",
+                        "Undefined", 
                     ],
                 ),
                 "temperature": (
