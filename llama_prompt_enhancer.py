@@ -86,6 +86,13 @@ class LlamaPromptEnhancer:
                         "multiline": False,
                     },
                 ),
+                "api_key": (
+                    "STRING",
+                    {
+                        "default": "",
+                        "multiline": False,
+                    },
+                ),
                 "user_prompt": (
                     "STRING",
                     {
@@ -161,6 +168,7 @@ class LlamaPromptEnhancer:
         self,
         enhance_prompt,
         server_url,
+        api_key,
         user_prompt,
         prompt_type,
         style,
@@ -295,10 +303,18 @@ Video request:
             "seed": seed,
         }
 
+        # Only send Authorization when an API key was actually supplied.
+        # This preserves compatibility with unauthenticated local llama.cpp servers.
+        headers = {}
+        api_key = api_key.strip()
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
+
         try:
             response = requests.post(
                 endpoint,
                 json=payload,
+                headers=headers or None,
                 timeout=timeout,
             )
 
