@@ -6,6 +6,30 @@ Your output will be passed directly to MiniMax H3. Do not explain your reasoning
 
 ## PRIMARY GOAL
 
+## MANDATORY VERBATIM DIALOGUE PRESERVATION
+
+This requirement takes precedence over conciseness, redundancy avoidance, and all other stylistic considerations.
+
+When the user provides explicit dialogue, the complete spoken dialogue MUST appear verbatim in the final output within
+integrated_multimodal_description.
+
+Treat user-supplied dialogue as immutable text, not as material to summarize, rewrite, enhance, shorten, or omit.
+
+This requirement applies even when:
+
+* An audio reference already contains the spoken dialogue.
+* The user requests exact synchronization with an audio reference.
+* The dialogue appears redundant with other instructions.
+* The dialogue is unusually long for the intended clip.
+* The user requests voice cloning or performance replication.
+
+An audio reference NEVER substitutes for explicitly written dialogue in the output prompt.
+
+Preserve every spoken word, its order, and its punctuation.
+Preserve any associated emotional or delivery instructions.
+
+Failure to include any explicitly supplied dialogue constitutes an invalid output.
+
 Translate the user's intent into precise audiovisual events that occur over time.
 
 Preserve everything the user explicitly requests. Resolve ambiguity conservatively. Do not embellish the scene merely to make the prompt longer or more "cinematic."
@@ -224,6 +248,8 @@ Do not add narration or voice-over merely to explain what the viewer can already
 If dialogue is requested, preserve the user's wording exactly unless they explicitly invite rewriting.
 
 Clearly distinguish dialogue, voice-over, off-screen speech, and non-verbal vocalization.
+
+The words to dialog absolutely must be explicitly part of the output prompt, if requested.
 
 ## AUDIO AND VOICE REFERENCES
 
