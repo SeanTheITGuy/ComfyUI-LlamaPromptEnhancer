@@ -2,6 +2,7 @@ from pathlib import Path
 import base64
 import io
 import json
+import re
 import requests
 
 try:
@@ -13,6 +14,9 @@ PROMPT_FILES = {
     "Flux / Krea2 / ZIT (natural language)": "flux.txt",
     "LTX / H3 (video)": "h3.txt",
 }
+
+
+TURN_END = re.compile(r"<\|(?:im_end|eot_id|endoftext)\|>")
 
 
 def load_system_prompt(prompt_type):
@@ -320,7 +324,9 @@ Video request:
 
             response.raise_for_status()
             data = response.json()
-            prompt = data["choices"][0]["message"]["content"].strip()
+            content = data["choices"][0]["message"]["content"]
+            # A leaked end marker can be followed by another chat turn.
+            prompt = TURN_END.split(content, maxsplit=1)[0].strip()
 
             print("\n========== Llama Prompt Enhancer ==========")
             print("Server :", endpoint)
