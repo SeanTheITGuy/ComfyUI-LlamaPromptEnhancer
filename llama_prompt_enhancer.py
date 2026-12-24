@@ -17,6 +17,20 @@ PROMPT_FILES = {
 
 
 TURN_END = re.compile(r"<\|(?:im_end|eot_id|endoftext)\|>")
+THOUGHT_PREFIX = re.compile(
+    r"\s*(?:<\|channel>\s*thought\b.*?<channel\|>|<think>.*?</think>)",
+    re.DOTALL,
+)
+
+
+def clean_prompt(content):
+    # A leaked end marker can be followed by another chat turn.
+    prompt = TURN_END.split(content, maxsplit=1)[0]
+    # Only remove complete reasoning blocks before the actual prompt.
+    start = 0
+    while match := THOUGHT_PREFIX.match(prompt, start):
+        start = match.end()
+    return prompt[start:].strip()
 
 
 def load_system_prompt(prompt_type):
@@ -325,8 +339,7 @@ Video request:
             response.raise_for_status()
             data = response.json()
             content = data["choices"][0]["message"]["content"]
-            # A leaked end marker can be followed by another chat turn.
-            prompt = TURN_END.split(content, maxsplit=1)[0].strip()
+            prompt = clean_prompt(content)
 
             print("\n========== Llama Prompt Enhancer ==========")
             print("Server :", endpoint)
